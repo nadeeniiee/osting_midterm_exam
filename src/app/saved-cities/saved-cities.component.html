@@ -1,0 +1,30 @@
+<div class="card shadow-sm p-4">
+    <h2 class="text-center mb-4">Saved Cities</h2>
+  
+    <table class="table table-bordered text-center align-middle">
+      <thead class="table-primary">
+        <tr>
+          <th>City Name</th>
+          <th>Temperature (°C)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let city of cities">
+          <td>{{ city.name }}</td>
+          <td>{{ city.temperature }}</td>
+          <td>
+            <button class="btn btn-danger btn-sm" (click)="removeCity(city.name)">
+              Remove
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="cities.length === 0">
+          <td colspan="3">No saved cities yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  
